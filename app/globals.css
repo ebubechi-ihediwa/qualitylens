@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #232d38;
+  color: #eef2f5;
+}
+
+@layer components {
+  /* Uppercase eyebrow / label pill, used above section headings */
+  .ql-label {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-orange;
+  }
+
+  /* Sharp, technical card */
+  .ql-card {
+    @apply bg-steel-dark border border-white/10 rounded-md transition-colors duration-300 hover:border-blueprint/40;
+  }
+
+  .ql-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-orange text-white font-semibold
+      hover:bg-orange-light transition-colors duration-200;
+  }
+
+  .ql-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-white/20 text-white font-semibold
+      hover:border-blueprint hover:text-blueprint transition-colors duration-200;
+  }
+
+  /* Section background: solid steel with a faint blueprint grid overlay */
+  .ql-section-bg {
+    background-color: #3b4a5a;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(143, 208, 234, 0.08) 0px, rgba(143, 208, 234, 0.08) 1px, transparent 1px, transparent 48px),
+      repeating-linear-gradient(90deg, rgba(143, 208, 234, 0.08) 0px, rgba(143, 208, 234, 0.08) 1px, transparent 1px, transparent 48px);
+  }
+
+  .ql-section-bg-dark {
+    background-color: #171e26;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(143, 208, 234, 0.06) 0px, rgba(143, 208, 234, 0.06) 1px, transparent 1px, transparent 48px),
+      repeating-linear-gradient(90deg, rgba(143, 208, 234, 0.06) 0px, rgba(143, 208, 234, 0.06) 1px, transparent 1px, transparent 48px);
+  }
+
+  /* Monospace data readout for defect counts / confidence scores */
+  .ql-readout {
+    @apply font-mono tracking-tight;
+  }
+
+  .ql-corner-frame {
+    @apply relative border border-blueprint/30;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
